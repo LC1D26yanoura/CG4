@@ -2,9 +2,14 @@
 using namespace KamataEngine;
 
 void GameScene::Initialize() {
+	dxCommon_ = KamataEngine::DirectXCommon::GetInstance();
+	input_ = KamataEngine::Input::GetInstance();
+
+	Model2::StaticInitialize();
+	modelParticle_ = Model2::Model2::CreateFromOBJ("cube", true);
 
     //3Dモデルデータの生成
-	modelParticle_ = Model::CreateSphere(4, 4);
+	//modelParticle_ = Model::CreateSphere(4, 4);
 
 	//カメラの生成
 	camera_.Initialize();
@@ -16,10 +21,10 @@ void GameScene::Initialize() {
 }
 
 void GameScene::Update() {
-
-	// パーティクルの更新
 	particle_->Update();
-
+	if (input_->TriggerKey(DIK_SPACE)) {
+		isFinished_ = true;
+	}
 }
 
 void GameScene::Draw() {
@@ -28,19 +33,19 @@ void GameScene::Draw() {
 	DirectXCommon* dxcommon = DirectXCommon::GetInstance();
 
 	// 3Dモデル描画前処理
-	Model::PreDraw(dxcommon->GetCommandList());
+	Model2::PreDraw(dxcommon->GetCommandList());
 
 
     //パーティクルの描画
 	particle_->Draw(camera_);
 
 	// 3Dモデル描画後処理
-	Model::PostDraw();
+	Model2::PostDraw();
 }
 
 GameScene::~GameScene() {
 
 	delete modelParticle_;
 	delete particle_;
-
+	Model2::StaticFinalize();
 }
