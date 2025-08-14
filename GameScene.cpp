@@ -8,8 +8,13 @@ void GameScene::Initialize() {
 	Model2::StaticInitialize();
 	modelParticle_ = Model2::Model2::CreateFromOBJ("cube", true);
 
-    //3Dモデルデータの生成
-	//modelParticle_ = Model::CreateSphere(4, 4);
+    textureHandle_ = KamataEngine::TextureManager::Load("backGraund.png");
+	backGroundSprite_ = new KamataEngine::Sprite();
+	backGroundSprite_ = Sprite::Create(textureHandle_, {0.0f, 0.0f});
+
+	backGroundSprite2_ = new KamataEngine::Sprite();
+	backGroundSprite2_ = Sprite::Create(textureHandle_, {1280.0f, 0.0f});
+
 
 	//カメラの生成
 	camera_.Initialize();
@@ -25,12 +30,23 @@ void GameScene::Update() {
 	if (input_->TriggerKey(DIK_SPACE)) {
 		isFinished_ = true;
 	}
+	BackGroundUpdate();
 }
 
 void GameScene::Draw() {
 
 	// DirectXCommonインスタンスの取得
 	DirectXCommon* dxcommon = DirectXCommon::GetInstance();
+
+	Sprite::PreDraw(dxcommon->GetCommandList());
+
+	backGroundSprite_->Draw();
+	backGroundSprite2_->Draw();
+
+	Sprite::PostDraw();
+
+	dxcommon->ClearDepthBuffer();
+
 
 	// 3Dモデル描画前処理
 	Model2::PreDraw(dxcommon->GetCommandList());
@@ -41,6 +57,25 @@ void GameScene::Draw() {
 
 	// 3Dモデル描画後処理
 	Model2::PostDraw();
+}
+
+void GameScene::BackGroundUpdate() {
+	Vector2 pos = backGroundSprite_->GetPosition();
+
+	pos.x -= 1.0f;
+	if (pos.x <= -1280) {
+		pos.x = 1280.0f;
+	}
+
+	backGroundSprite_->SetPosition(pos);
+
+	Vector2 pos2 = backGroundSprite2_->GetPosition();
+
+	pos2.x -= 1.0f;
+	if (pos2.x <= -1280) {
+		pos2.x = 1280.0f;
+	}
+	backGroundSprite2_->SetPosition(pos2);
 }
 
 GameScene::~GameScene() {

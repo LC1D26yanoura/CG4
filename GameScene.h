@@ -13,6 +13,7 @@ public:
 
 	//描画
 	void Draw();
+	void BackGroundUpdate();
 	bool IsFinished() const { return isFinished_; }
 
 	//デストラクタ
@@ -31,4 +32,8 @@ private:
 	Input* input_ = nullptr;
 
 	bool isFinished_ = false;
+
+	uint32_t textureHandle_ = 0;
+	Sprite* backGroundSprite_ = nullptr; // 背景の画像
+	Sprite* backGroundSprite2_ = nullptr;
 };
