@@ -3,6 +3,7 @@
 #include "particle.h"
 #include "Model2.h"
 #include"Player.h"
+#include "Graph.h"
 using namespace KamataEngine;
 class GameScene {
 public:
@@ -40,4 +41,5 @@ private:
 
 	// 　自キャラ
 	Player* player_ = nullptr;
+	Graph* graph_ = nullptr;
 };

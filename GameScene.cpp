@@ -6,8 +6,7 @@ void GameScene::Initialize() {
 	input_ = KamataEngine::Input::GetInstance();
 
 	Model2::StaticInitialize();
-	modelParticle_ = Model2::Model2::CreateFromOBJ("cube", true);
-
+	
 	modelPlayer_ = Model2::Model2::CreateFromOBJ("cube", true);
 
     textureHandle_ = KamataEngine::TextureManager::Load("backGraund.png");
@@ -28,10 +27,15 @@ void GameScene::Initialize() {
 	particle_ = new particle();
 	//パーティクルの初期化
 	particle_->Initialize(modelParticle_);
+
+	graph_ = new Graph();
+
+	graph_->Initialize();
 }
 
 void GameScene::Update() {
-	particle_->Update();
+	//particle_->Update();
+	graph_->Update();
 	player_->Update();
 	if (input_->TriggerKey(DIK_SPACE)) {
 		isFinished_ = true;
@@ -57,14 +61,16 @@ void GameScene::Draw() {
 	// 3Dモデル描画前処理
 	Model2::PreDraw(dxcommon->GetCommandList());
 
-
-    //パーティクルの描画
-	particle_->Draw(camera_);
-
 	player_->Draw(camera_);
 
 	// 3Dモデル描画後処理
 	Model2::PostDraw();
+
+	Sprite::PreDraw(dxcommon->GetCommandList());
+
+	graph_->Draw();
+
+	Sprite::PostDraw();
 }
 
 void GameScene::BackGroundUpdate() {
@@ -87,8 +93,12 @@ void GameScene::BackGroundUpdate() {
 }
 
 GameScene::~GameScene() {
-
 	delete modelParticle_;
 	delete particle_;
+	delete player_;
+	delete backGroundSprite_;
+	delete backGroundSprite2_;
+	delete modelPlayer_;
+
 	Model2::StaticFinalize();
 }
