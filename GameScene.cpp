@@ -8,6 +8,8 @@ void GameScene::Initialize() {
 	Model2::StaticInitialize();
 	modelParticle_ = Model2::Model2::CreateFromOBJ("cube", true);
 
+	modelPlayer_ = Model2::Model2::CreateFromOBJ("cube", true);
+
     textureHandle_ = KamataEngine::TextureManager::Load("backGraund.png");
 	backGroundSprite_ = new KamataEngine::Sprite();
 	backGroundSprite_ = Sprite::Create(textureHandle_, {0.0f, 0.0f});
@@ -15,6 +17,9 @@ void GameScene::Initialize() {
 	backGroundSprite2_ = new KamataEngine::Sprite();
 	backGroundSprite2_ = Sprite::Create(textureHandle_, {1280.0f, 0.0f});
 
+	player_ = new Player();
+
+	player_->Initialize(modelPlayer_);
 
 	//カメラの生成
 	camera_.Initialize();
@@ -27,6 +32,7 @@ void GameScene::Initialize() {
 
 void GameScene::Update() {
 	particle_->Update();
+	player_->Update();
 	if (input_->TriggerKey(DIK_SPACE)) {
 		isFinished_ = true;
 	}
@@ -54,6 +60,8 @@ void GameScene::Draw() {
 
     //パーティクルの描画
 	particle_->Draw(camera_);
+
+	player_->Draw(camera_);
 
 	// 3Dモデル描画後処理
 	Model2::PostDraw();
